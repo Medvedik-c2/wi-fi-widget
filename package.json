@@ -1,0 +1,26 @@
+{
+  "name": "wifi-widget",
+  "version": "1.0.0",
+  "description": "Прозрачный виджет рабочего стола Windows, отображающий данные, полученные по сети (TCP, UDP, WebSocket)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "demo": "node examples/send-demo.js",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "keywords": [
+    "electron",
+    "widget",
+    "desktop",
+    "tcp",
+    "udp",
+    "websocket"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>Wi-Fi Widget</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="widget">
+    <header id="titlebar">
+      <span class="dot" id="statusDot" title="Состояние сети"></span>
+      <span class="title">Wi-Fi Widget</span>
+      <span class="spacer"></span>
+      <button class="icon-btn" id="btnSettings" title="Настройки">&#9881;</button>
+      <button class="icon-btn" id="btnMin" title="Свернуть">&#8211;</button>
+      <button class="icon-btn danger" id="btnClose" title="Закрыть">&#10005;</button>
+    </header>
+
+    <main id="content">
+      <div id="cards"></div>
+      <div id="empty">
+        <div class="empty-title">Ожидание данных&hellip;</div>
+        <div class="empty-hint">
+          Отправьте JSON или пары <code>ключ=значение</code><br />
+          на <code>TCP :<span id="emptyTcp">9000</span></code> или <code>UDP :<span id="emptyUdp">9001</span></code><br />
+          либо запустите <code>npm run demo</code>
+        </div>
+      </div>
+    </main>
+
+    <footer id="footer">
+      <span id="sources">&mdash;</span>
+      <span id="packets">пакетов: 0</span>
+    </footer>
+
+    <section id="settings" class="hidden">
+      <h2>Настройки</h2>
+      <label>TCP-порт
+        <input id="inTcp" type="number" min="1024" max="65535" step="1" />
+      </label>
+      <label>UDP-порт
+        <input id="inUdp" type="number" min="1024" max="65535" step="1" />
+      </label>
+      <label>WebSocket-сервер
+        <input id="inWs" type="text" placeholder="ws://192.168.0.10:8080" />
+      </label>
+      <label class="row">Прозрачность
+        <input id="inOpacity" type="range" min="25" max="100" step="1" />
+      </label>
+      <label class="row check">
+        <input id="inTop" type="checkbox" /> Поверх всех окон
+      </label>
+      <p class="settings-hint">Изменение портов перезапускает приём данных.</p>
+      <div class="settings-actions">
+        <button id="btnCancel" class="btn">Отмена</button>
+        <button id="btnApply" class="btn primary">Применить</button>
+      </div>
+    </section>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
